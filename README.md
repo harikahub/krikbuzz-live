@@ -1,7 +1,10 @@
-
 # Krikbuzz Live 🏏
 
 A real-time cricket match centre built with Java, Spring Boot, MySQL, WebSocket, HTML, CSS and JavaScript.
+
+**Live Demo:** https://krikbuzz-live-ezu7.onrender.com
+
+**Health Check:** https://krikbuzz-live-ezu7.onrender.com/api/health
 
 ## Features
 
@@ -139,9 +142,26 @@ Protected endpoints require a Bearer JWT token.
 - Chat applies rule-based profanity filtering and rate limiting.
 - Commentary and Ask the Match currently use local rule-based logic. They do not use an external generative AI API.
 
+## Feature Status
+
+| Feature | Status |
+|---|---|
+| User Signup and Login | Implemented |
+| JWT Authentication | Implemented |
+| Role-Based Access | Implemented |
+| Live Scoreboard | Implemented |
+| Ball-by-Ball Updates | Implemented |
+| WebSocket Updates | Implemented |
+| Over Predictions | Implemented |
+| Leaderboard | Implemented |
+| Fan Chat | Implemented |
+| Rule-Based Commentary | Implemented |
+| Ask the Match | Implemented |
+| Responsive Frontend | Implemented |
+
 ## Testing
 
-The following have been tested locally:
+The following have been tested:
 
 - Signup and login.
 - FAN and ADMIN role enforcement.
@@ -152,6 +172,20 @@ The following have been tested locally:
 - Commentary generation.
 - Ask the Match responses and unknown-question refusal.
 - Backend health endpoint.
+- Cloud deployment and database connection.
+
+## Test Login
+
+- Open the live demo URL.
+- Use the Sign Up option to create a FAN account.
+- Log in with the account you created.
+- No public ADMIN test credentials are provided.
+
+## AI Usage Log
+
+- AI assistance was used during development for coding guidance, debugging, documentation and problem-solving.
+- Match commentary and Ask the Match use locally implemented rule-based logic.
+- No external generative AI API is used at runtime.
 
 ## Security
 
@@ -162,4 +196,5 @@ The following have been tested locally:
 
 ## Author
 
-Developed for the AccioJob India AI Open competition.
+Developed by Harika Akula.
+Built as a project for the AccioJob India AI Open competition.
