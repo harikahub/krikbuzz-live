@@ -114,7 +114,7 @@ public class AskMatchService {
 
         List<Ball> balls =
                 ballRepository.findByMatchAndSeqGreaterThanOrderBySeqAsc(
-                        match, 0);
+                        match, 0L);
 
         int latestOver = -1;
 
@@ -153,7 +153,7 @@ public class AskMatchService {
 
         List<Ball> balls =
                 ballRepository.findByMatchAndSeqGreaterThanOrderBySeqAsc(
-                        match, 0);
+                        match, 0L);
 
         for (int i = balls.size() - 1; i >= 0; i--) {
 

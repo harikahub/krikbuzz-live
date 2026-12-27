@@ -5,18 +5,24 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
 import com.krikbuzz.krikbuzz_backend.entity.Ball;
 import com.krikbuzz.krikbuzz_backend.entity.Match;
 
+@Repository
 public interface BallRepository extends JpaRepository<Ball, Long> {
-
-    List<Ball> findByMatchAndSeqGreaterThanOrderBySeqAsc(
-            Match match, long seq);
 
     Optional<Ball> findTopByMatchOrderBySeqDesc(Match match);
 
-    List<Ball> findByMatchAndInningsAndOverNumberOrderBySeqAsc(
-            Match match, int innings, int overNumber);
+    List<Ball> findByMatchAndSeqGreaterThanOrderBySeqAsc(
+            Match match, Long seq);
 
-    boolean existsByMatchAndSeq(Match match, long seq);
+    List<Ball> findByMatchAndInningsOrderBySeqAsc(
+            Match match, Integer innings);
+
+    List<Ball> findByMatchAndInningsAndOverNumberOrderBySeqAsc(
+            Match match, Integer innings, Integer overNumber);
+
+    long countByMatchAndWicketTrue(Match match);
 }

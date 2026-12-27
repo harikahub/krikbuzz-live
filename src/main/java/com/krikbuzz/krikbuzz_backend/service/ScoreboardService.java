@@ -35,7 +35,7 @@ public class ScoreboardService {
 
         List<Ball> balls =
                 ballRepository.findByMatchAndSeqGreaterThanOrderBySeqAsc(
-                        match, 0);
+                        match, 0L);
 
         int totalRuns = 0;
         int wickets = 0;

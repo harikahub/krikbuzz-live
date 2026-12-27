@@ -26,6 +26,9 @@ public class BallSimulator {
     private static final Logger logger =
             LoggerFactory.getLogger(BallSimulator.class);
 
+    private static final long MAX_LEGAL_BALLS = 120;
+    private static final long MAX_WICKETS = 10;
+
     private final BallRepository ballRepository;
     private final MatchRepository matchRepository;
     private final LiveWebSocketHandler liveWebSocketHandler;
@@ -46,7 +49,6 @@ public class BallSimulator {
         this.commentaryService = commentaryService;
     }
 
-    // Automatically generate one ball every 3 seconds.
     @Scheduled(fixedRate = 3000)
     public void simulateBallAutomatically() {
         try {
@@ -56,7 +58,6 @@ public class BallSimulator {
         }
     }
 
-    // This method can also be called by the ADMIN API.
     public Ball simulateBall(Long matchId) {
 
         String websocketMatchId = "demo";
@@ -79,6 +80,18 @@ public class BallSimulator {
             long nextSeq =
                     lastBall.map(ball -> ball.getSeq() + 1).orElse(1L);
 
+            long wickets =
+                    ballRepository.countByMatchAndWicketTrue(match);
+
+            if (nextSeq > MAX_LEGAL_BALLS || wickets >= MAX_WICKETS) {
+
+                logger.info(
+                        "Innings completed. Legal balls: {}, wickets: {}",
+                        nextSeq - 1, wickets);
+
+                return null;
+            }
+
             Ball ball = new Ball();
 
             ball.setMatch(match);
@@ -88,6 +101,7 @@ public class BallSimulator {
             ball.setBallNumber((int) (((nextSeq - 1) % 6) + 1));
 
             int[] possibleRuns = {0, 1, 2, 4, 6};
+
             int runs = possibleRuns[
                     (int) (nextSeq % possibleRuns.length)];
 
@@ -107,11 +121,9 @@ public class BallSimulator {
                         savedBall.getOverNumber());
             }
 
-            // Broadcast immediately without waiting for commentary.
             liveWebSocketHandler.broadcastLocked(
                     websocketMatchId, savedBall);
 
-            // Generate commentary separately in the background.
             commentaryService.generateCommentary(
                     savedBall.getId(),
                     savedBall.getRuns(),
